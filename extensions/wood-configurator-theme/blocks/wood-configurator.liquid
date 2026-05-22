@@ -1,0 +1,278 @@
+{% liquid
+  assign dedicated_configurator_product_handle = 'wood-configurator-custom-order'
+  assign is_dedicated_configurator_product = false
+  if product and product.handle == dedicated_configurator_product_handle
+    assign is_dedicated_configurator_product = true
+  endif
+%}
+
+{% unless is_dedicated_configurator_product %}
+  {{ 'wood-configurator.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="wood-configurator"
+  data-wood-configurator
+  data-block-id="{{ block.id }}"
+  data-product-handle="{{ product.handle | default: '' | escape }}"
+  data-price-endpoint="{{ block.settings.price_endpoint | escape }}"
+  data-cart-variant-endpoint="{{ block.settings.cart_variant_endpoint | escape }}"
+>
+  <div class="wood-configurator__header">
+    <h2 class="wood-configurator__title">{{ block.settings.heading }}</h2>
+    <p class="wood-configurator__subtitle">{{ block.settings.subheading }}</p>
+  </div>
+
+  <div class="wood-configurator__rows">
+    <div class="wood-configurator__layout-row" data-role="material">
+      <div class="wood-configurator__row-label">Material</div>
+      <label class="wood-configurator__field" data-field="material" for="wood-configurator-material-{{ block.id }}">
+        <span class="wood-configurator__visually-hidden">Material</span>
+        <select id="wood-configurator-material-{{ block.id }}" name="properties[Material]" data-input="material">
+          <option value="">Select material</option>
+          <option value="material-type-10">Material Type 10</option>
+          <option value="walnut">Walnut</option>
+          <option value="white-oak">White Oak</option>
+          <option value="red-oak">Red Oak</option>
+          <option value="maple">Maple</option>
+          <option value="cherry">Cherry</option>
+          <option value="ash">Ash</option>
+          <option value="hickory">Hickory</option>
+          <option value="mahogany">Mahogany</option>
+          <option value="pine">Pine</option>
+          <option value="alder">Alder</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="wood-configurator__layout-row" data-role="hardware">
+      <div class="wood-configurator__row-label">Hardware</div>
+      <div class="wood-configurator__control">
+        <select id="wood-configurator-product-type-{{ block.id }}" class="wood-configurator__native-select" name="properties[Product type]" data-input="productType" disabled aria-label="Hardware">
+          <option value="">Select type</option>
+          <option value="slab">Slab</option>
+          <option value="shelf-with-hardware">Shelf with hardware</option>
+        </select>
+        <div class="wood-configurator__choice-group" data-choice-group="productType">
+          <label class="wood-configurator__choice">
+            <input type="radio" name="wood-configurator-product-type-{{ block.id }}" value="shelf-with-hardware" data-choice-input="productType" disabled>
+            <span>Floating Shelf w/ Hardware</span>
+          </label>
+          <label class="wood-configurator__choice">
+            <input type="radio" name="wood-configurator-product-type-{{ block.id }}" value="slab" data-choice-input="productType" disabled>
+            <span>Slab Shelf NO Hardware</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="wood-configurator__layout-row" data-role="dimensions">
+      <div class="wood-configurator__row-label">Dimensions</div>
+      <div class="wood-configurator__dimensions" data-dimensions>
+        <label class="wood-configurator__field" data-field="thickness" for="wood-configurator-thickness-{{ block.id }}">
+          <span>Thickness</span>
+          <select id="wood-configurator-thickness-{{ block.id }}" name="properties[Thickness]" data-input="thickness" disabled>
+            <option value="">Select thickness</option>
+            <option value="0.5">0.5"</option>
+            <option value="0.75">0.75"</option>
+            <option value="1">1"</option>
+            <option value="1.5">1.5"</option>
+            <option value="1.75">1.75"</option>
+            <option value="2">2"</option>
+            <option value="2.1-4">2.1&ndash;4"</option>
+            <option value="4.1-6">4.1&ndash;6"</option>
+          </select>
+        </label>
+
+        <div class="wood-configurator__exact-thickness" data-exact-thickness hidden>
+          <div class="wood-configurator__measure-row">
+            <label class="wood-configurator__field" data-field="exactThicknessWhole" for="wood-configurator-exact-thickness-whole-{{ block.id }}">
+              <span>Exact Thickness</span>
+              <select id="wood-configurator-exact-thickness-whole-{{ block.id }}" name="properties[Exact Thickness Whole]" data-input="exactThicknessWhole" disabled>
+                <option value="">Select</option>
+                <option value="2">2"</option>
+                <option value="3">3"</option>
+                <option value="4">4"</option>
+                <option value="5">5"</option>
+                <option value="6">6"</option>
+              </select>
+            </label>
+
+            <label class="wood-configurator__field" data-field="exactThicknessFraction" for="wood-configurator-exact-thickness-fraction-{{ block.id }}">
+              <span>Fraction</span>
+              <select id="wood-configurator-exact-thickness-fraction-{{ block.id }}" name="properties[Exact Thickness Fraction]" data-input="exactThicknessFraction" disabled>
+                <option value="0">No fraction</option>
+                {% for numerator in (1..15) %}
+                  <option value="{{ numerator }}/16">{{ numerator }}/16"</option>
+                {% endfor %}
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="wood-configurator__measure-row">
+          <label class="wood-configurator__field" data-field="depthWhole" for="wood-configurator-depth-whole-{{ block.id }}">
+            <span>Depth whole</span>
+          <select id="wood-configurator-depth-whole-{{ block.id }}" name="properties[Depth whole inches]" data-input="depthWhole" disabled>
+            <option value="">Select</option>
+            {% for depth in (3..28) %}
+              <option value="{{ depth }}">{{ depth }}</option>
+            {% endfor %}
+          </select>
+          </label>
+
+          <label class="wood-configurator__field" data-field="depthFraction" for="wood-configurator-depth-fraction-{{ block.id }}">
+            <span>Fraction</span>
+          <select id="wood-configurator-depth-fraction-{{ block.id }}" name="properties[Depth fraction]" data-input="depthFraction" disabled>
+            <option value="0">0</option>
+            <option value="0.0625">1/16</option>
+            <option value="0.125">1/8</option>
+            <option value="0.1875">3/16</option>
+            <option value="0.25">1/4</option>
+            <option value="0.3125">5/16</option>
+            <option value="0.375">3/8</option>
+            <option value="0.4375">7/16</option>
+            <option value="0.5">1/2</option>
+            <option value="0.5625">9/16</option>
+            <option value="0.625">5/8</option>
+            <option value="0.6875">11/16</option>
+            <option value="0.75">3/4</option>
+            <option value="0.8125">13/16</option>
+            <option value="0.875">7/8</option>
+            <option value="0.9375">15/16</option>
+          </select>
+          </label>
+        </div>
+
+        <div class="wood-configurator__measure-row">
+          <label class="wood-configurator__field" data-field="widthWhole" for="wood-configurator-width-whole-{{ block.id }}">
+            <span>Width whole</span>
+            <select id="wood-configurator-width-whole-{{ block.id }}" name="properties[Width whole inches]" data-input="widthWhole" disabled>
+              <option value="">Select</option>
+              {% for width in (9..96) %}
+                <option value="{{ width }}">{{ width }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label class="wood-configurator__field" data-field="widthFraction" for="wood-configurator-width-fraction-{{ block.id }}">
+            <span>Fraction</span>
+            <select id="wood-configurator-width-fraction-{{ block.id }}" name="properties[Width fraction]" data-input="widthFraction" disabled>
+              <option value="0">0</option>
+              <option value="0.0625">1/16</option>
+              <option value="0.125">1/8</option>
+              <option value="0.1875">3/16</option>
+              <option value="0.25">1/4</option>
+              <option value="0.3125">5/16</option>
+              <option value="0.375">3/8</option>
+              <option value="0.4375">7/16</option>
+              <option value="0.5">1/2</option>
+              <option value="0.5625">9/16</option>
+              <option value="0.625">5/8</option>
+              <option value="0.6875">11/16</option>
+              <option value="0.75">3/4</option>
+              <option value="0.8125">13/16</option>
+              <option value="0.875">7/8</option>
+              <option value="0.9375">15/16</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="wood-configurator__layout-row" data-role="finish">
+      <div class="wood-configurator__row-label">Finish</div>
+      <div class="wood-configurator__control">
+        <select id="wood-configurator-finish-{{ block.id }}" class="wood-configurator__native-select" name="properties[Finish]" data-input="finish" disabled aria-label="Finish">
+          <option value="">Select finish</option>
+          <option value="unfinished">Unfinished</option>
+          <option value="clear-matte">Clear Matte</option>
+          <option value="clear-satin">Clear Satin</option>
+          <option value="natural-oil">Natural Oil</option>
+          <option value="dark-walnut">Dark Walnut</option>
+          <option value="espresso">Espresso</option>
+          <option value="blackened">Blackened</option>
+          <option value="whitewash">Whitewash</option>
+        </select>
+        <div class="wood-configurator__choice-group" data-choice-group="finish">
+          <label class="wood-configurator__choice">
+            <input type="radio" name="wood-configurator-finish-{{ block.id }}" value="unfinished" data-choice-input="finish" disabled>
+            <span>Raw/Unfinished</span>
+          </label>
+          <label class="wood-configurator__choice">
+            <input type="radio" name="wood-configurator-finish-{{ block.id }}" value="clear-matte" data-choice-input="finish" disabled>
+            <span>Finished</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="wood-configurator__layout-row wood-configurator__layout-row--price" data-role="price">
+      <div class="wood-configurator__row-label">Price</div>
+      <div class="wood-configurator__price" data-price-state="idle" aria-live="polite">
+        <strong data-status>Complete selections to continue</strong>
+      </div>
+    </div>
+
+    <div class="wood-configurator__layout-row" data-role="quantity">
+      <div class="wood-configurator__row-label">Quantity</div>
+      <div class="wood-configurator__quantity" data-quantity-control>
+        <button type="button" data-quantity-step="-1" aria-label="Decrease quantity">-</button>
+        <input type="number" name="quantity" value="1" min="1" step="1" inputmode="numeric" aria-label="Quantity" data-quantity-input>
+        <button type="button" data-quantity-step="1" aria-label="Increase quantity">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wood-configurator__actions">
+    <button
+      type="button"
+      class="wood-configurator__add-button"
+      data-configurator-add
+      disabled
+    >
+      Add configured item to cart
+    </button>
+  </div>
+
+  <div class="wood-configurator__validation" data-validation hidden aria-live="polite"></div>
+</div>
+
+{{ 'wood-configurator-rules.js' | asset_url | script_tag }}
+{{ 'wood-configurator.js' | asset_url | script_tag }}
+{% endunless %}
+
+{% schema %}
+{
+  "name": "Wood Configurator",
+  "target": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Customize your shelf"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Choose dimensions, material, finish, and product type."
+    },
+    {
+      "type": "text",
+      "id": "price_endpoint",
+      "label": "Price endpoint",
+      "default": "/apps/wood-configurator/api/configurator/price"
+    },
+    {
+      "type": "text",
+      "id": "cart_variant_endpoint",
+      "label": "Cart variant endpoint",
+      "default": "/apps/wood-configurator/api/configurator/cart-variant"
+    }
+  ]
+}
+{% endschema %}

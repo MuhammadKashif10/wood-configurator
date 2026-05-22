@@ -1,0 +1,366 @@
+.wood-configurator {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 40rem;
+  margin: 1.25rem 0;
+  padding: 1.15rem;
+  border: 1px solid rgba(20, 20, 20, 0.12);
+  border-radius: 6px;
+  background: #ffffff;
+  color: #171717;
+}
+
+.wood-configurator__header {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.wood-configurator__title {
+  margin: 0;
+  color: #111111;
+  font-size: 1.12rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.wood-configurator__subtitle {
+  margin: 0;
+  color: rgba(23, 23, 23, 0.66);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.wood-configurator__rows {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.wood-configurator__layout-row {
+  display: grid;
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.wood-configurator__row-label {
+  padding-top: 0.62rem;
+  color: #111111;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.wood-configurator__control,
+.wood-configurator__dimensions {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.wood-configurator__exact-thickness[hidden] {
+  display: none;
+}
+
+.wood-configurator__measure-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6.5rem, 0.45fr);
+  gap: 0.65rem;
+}
+
+.wood-configurator__field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  color: rgba(23, 23, 23, 0.7);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.wood-configurator__field select,
+.wood-configurator__field input,
+.wood-configurator__quantity input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.62rem 0.75rem;
+  border: 1px solid rgba(23, 23, 23, 0.18);
+  border-radius: 4px;
+  background: #ffffff;
+  color: #171717;
+  font: inherit;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+
+.wood-configurator__field select:hover,
+.wood-configurator__field input:hover,
+.wood-configurator__quantity input:hover {
+  border-color: rgba(23, 23, 23, 0.34);
+}
+
+.wood-configurator__field select:focus,
+.wood-configurator__field input:focus,
+.wood-configurator__quantity input:focus {
+  border-color: #111111;
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.1);
+  outline: 0;
+}
+
+.wood-configurator__field select:disabled,
+.wood-configurator__field input:disabled {
+  border-color: rgba(23, 23, 23, 0.12);
+  background: #f7f7f7;
+  color: rgba(23, 23, 23, 0.45);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.wood-configurator__native-select,
+.wood-configurator__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+.wood-configurator__choice-group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.wood-configurator__choice {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.65rem;
+  padding: 0.62rem 0.75rem;
+  border: 1px solid rgba(23, 23, 23, 0.16);
+  border-radius: 4px;
+  background: #ffffff;
+  color: #171717;
+  cursor: pointer;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.wood-configurator__choice:has(input:checked) {
+  border-color: #111111;
+  box-shadow: inset 0 0 0 1px #111111;
+}
+
+.wood-configurator__choice:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.1);
+}
+
+.wood-configurator__choice:has(input:disabled) {
+  background: #f7f7f7;
+  color: rgba(23, 23, 23, 0.45);
+  cursor: not-allowed;
+}
+
+.wood-configurator__choice input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #111111;
+}
+
+.wood-configurator__price {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  color: #111111;
+}
+
+.wood-configurator__price strong {
+  color: #111111;
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.wood-configurator__price[data-price-state="idle"] strong {
+  color: rgba(23, 23, 23, 0.58);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.wood-configurator__price[data-price-state="loading"] strong {
+  color: #6f4f00;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.wood-configurator__price[data-price-state="error"] strong {
+  color: #6f1d1b;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.wood-configurator__price[data-price-state="loading"] strong::before {
+  display: inline-block;
+  width: 0.78rem;
+  height: 0.78rem;
+  margin-right: 0.45rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  content: "";
+  vertical-align: -0.08rem;
+  animation: wood-configurator-spin 800ms linear infinite;
+}
+
+.wood-configurator__quantity {
+  display: grid;
+  grid-template-columns: 2.5rem 4rem 2.5rem;
+  width: max-content;
+  border: 1px solid rgba(23, 23, 23, 0.18);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.wood-configurator__quantity button {
+  min-height: 2.65rem;
+  border: 0;
+  background: #ffffff;
+  color: #111111;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.wood-configurator__quantity button:hover {
+  background: #f4f4f4;
+}
+
+.wood-configurator__quantity button:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: -2px;
+}
+
+.wood-configurator__quantity input {
+  min-height: 2.65rem;
+  padding: 0.5rem;
+  border-width: 0 1px;
+  border-radius: 0;
+  text-align: center;
+}
+
+.wood-configurator__actions {
+  display: grid;
+  padding-top: 0.15rem;
+}
+
+.wood-configurator__add-button {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #111111;
+  border-radius: 4px;
+  background: #111111;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.wood-configurator__add-button:hover:not(:disabled) {
+  border-color: #000000;
+  background: #000000;
+  box-shadow: 0 7px 16px rgba(17, 17, 17, 0.16);
+}
+
+.wood-configurator__add-button:focus-visible {
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.14);
+  outline: 0;
+}
+
+.wood-configurator__add-button:disabled {
+  border-color: rgba(23, 23, 23, 0.16);
+  background: rgba(23, 23, 23, 0.1);
+  color: rgba(23, 23, 23, 0.44);
+  cursor: not-allowed;
+}
+
+.wood-configurator__validation {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(111, 29, 27, 0.22);
+  border-radius: 4px;
+  background: #fff7f6;
+  color: #6f1d1b;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.wood-configurator__validation[hidden] {
+  display: none;
+}
+
+.wood-configurator__validation p {
+  margin: 0;
+}
+
+@keyframes wood-configurator-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 749px) {
+  .wood-configurator {
+    max-width: none;
+    margin: 1rem 0;
+    padding: 1rem;
+  }
+
+  .wood-configurator__layout-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .wood-configurator__row-label {
+    padding-top: 0;
+  }
+
+  .wood-configurator__measure-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wood-configurator__field select,
+  .wood-configurator__field input,
+  .wood-configurator__quantity input {
+    min-height: 3rem;
+    font-size: 1rem;
+  }
+
+  .wood-configurator__choice {
+    min-height: 3rem;
+    font-size: 0.98rem;
+  }
+
+  .wood-configurator__quantity {
+    grid-template-columns: 3rem 4.5rem 3rem;
+  }
+}

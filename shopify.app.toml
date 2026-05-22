@@ -1,0 +1,38 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "9dbed37376dce60c88e2ab45086c4609"
+name = "Wood Configurator"
+# Replace this per environment before deploying or run `shopify app dev`
+# with `automatically_update_urls_on_dev = true`.
+application_url = "https://diffusive-promotion-fester.ngrok-free.dev"
+embedded = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,write_products,read_publications,write_publications"
+optional_scopes = [ ]
+use_legacy_install_flow = false
+
+[webhooks]
+api_version = "2025-10"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = [ "app/scopes_update" ]
+
+[auth]
+redirect_urls = [ ]
+
+[app_proxy]
+# Replace this per environment with the same public origin as SHOPIFY_APP_URL.
+url = "https://diffusive-promotion-fester.ngrok-free.dev"
+prefix = "apps"
+subpath = "wood-configurator"
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true
